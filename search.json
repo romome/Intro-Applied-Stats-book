@@ -180,6 +180,16 @@
     ]
   },
   {
+    "objectID": "data-sources.html",
+    "href": "data-sources.html",
+    "title": "Data Sources and Credits",
+    "section": "",
+    "text": "The text, worksheets and code on this site are © 2026 Rodrigo Morales Mendoza. All rights reserved.\nThe datasets used in the worksheets are not covered by that notice. They belong to their original creators. They are included here only so that the worksheets can run in your browser, for teaching. If you want to use a dataset for anything else, get it from its original source and follow that source’s terms.\n\n\n\nDataset\nFile\nUsed in\nOriginal source\n\n\n\n\nMcDonald’s India menu nutrition facts\nindia_menu.csv\nSection 1, Day 1\nDeep Contractor, Kaggle, scraped from the McDonald’s India website\n\n\nWorld Development Indicators (selected variables)\nWDI_selected.dta\nSection 2, Day 1\nThe World Bank, World Development Indicators, licensed under CC BY 4.0\n\n\n\nMcDonald’s is a trademark of its owner. This site is not affiliated with or endorsed by McDonald’s or the World Bank.\nThe interactive code boxes use Quarto, Quarto Live and webR.",
+    "crumbs": [
+      "Data sources and credits"
+    ]
+  },
+  {
     "objectID": "worksheets/section1-day1.html",
     "href": "worksheets/section1-day1.html",
     "title": "Section 1, Day 1: Where Do Data Come From?",
