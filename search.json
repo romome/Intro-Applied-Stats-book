@@ -1,0 +1,248 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "How to Use This Site",
+    "section": "",
+    "text": "Welcome! This site holds the worksheets for our course, one for each class day. Each worksheet explains a statistical idea and then lets you try it yourself with real data, using R, the statistics program we use in this class.\nYou don’t need to install anything. R runs inside your web browser.",
+    "crumbs": [
+      "How to use this site"
+    ]
+  },
+  {
+    "objectID": "index.html#finding-todays-worksheet",
+    "href": "index.html#finding-todays-worksheet",
+    "title": "How to Use This Site",
+    "section": "Finding today’s worksheet",
+    "text": "Finding today’s worksheet\nUse the menu on the left. Click a section, then click the day. On a phone, the menu is behind the ☰ button at the top of the page.",
+    "crumbs": [
+      "How to use this site"
+    ]
+  },
+  {
+    "objectID": "index.html#before-you-start",
+    "href": "index.html#before-you-start",
+    "title": "How to Use This Site",
+    "section": "Before you start",
+    "text": "Before you start\n\nUse a computer if you can, with an up-to-date Chrome, Firefox, Edge or Safari. Phones work, but typing code on them is hard.\nDon’t use a private or incognito window. Your work is saved in your browser, and a private window forgets it when you close it.\nUse the same computer and browser each time if you want to come back to your work later.",
+    "crumbs": [
+      "How to use this site"
+    ]
+  },
+  {
+    "objectID": "index.html#working-through-a-worksheet",
+    "href": "index.html#working-through-a-worksheet",
+    "title": "How to Use This Site",
+    "section": "Working through a worksheet",
+    "text": "Working through a worksheet\n\nWait for R to load. When you open a worksheet, R needs a few seconds (sometimes up to a minute the first time) to start. It is ready when the blue Run Code buttons stop being greyed out.\nRead first, then run. Each part explains an idea before showing any code. Grey boxes hold R code. Click Run Code to run a box, and the result appears just below it.\nFill in the blanks. Some boxes have blanks (______) or are empty. Type your code in the box and click Run Code again. You can run a box as many times as you like. Start Over puts the box back the way it was.\nStuck? Many exercises have a Show Hint button. In the early sections, after the hint you will also find Show Solution. Try on your own first: that’s how you learn. Later in the course there is less help, because by then you can do more on your own.\nAnswer the questions in words. After many results, a question asks what the numbers mean. Type your answer in the white box below the question. Explaining results in plain words is as important as the code.",
+    "crumbs": [
+      "How to use this site"
+    ]
+  },
+  {
+    "objectID": "index.html#your-work-is-saved-as-you-go",
+    "href": "index.html#your-work-is-saved-as-you-go",
+    "title": "How to Use This Site",
+    "section": "Your work is saved as you go",
+    "text": "Your work is saved as you go\nEverything you type in the code boxes and the answer boxes is saved in your browser. If you close the page and open it again later (on the same computer and browser), your work will still be there.",
+    "crumbs": [
+      "How to use this site"
+    ]
+  },
+  {
+    "objectID": "index.html#handing-in-your-work",
+    "href": "index.html#handing-in-your-work",
+    "title": "How to Use This Site",
+    "section": "Handing in your work",
+    "text": "Handing in your work\nAt the bottom of every worksheet there is a box called Save my R code and answers.\n\nType your name.\nClick the button. A file ending in .R downloads to your computer. It contains all your code and your written answers.\nUpload that file to the course site, as your instructor tells you.\n\nYou can open the .R file in any text editor to check it before you upload it.",
+    "crumbs": [
+      "How to use this site"
+    ]
+  },
+  {
+    "objectID": "index.html#if-something-goes-wrong",
+    "href": "index.html#if-something-goes-wrong",
+    "title": "How to Use This Site",
+    "section": "If something goes wrong",
+    "text": "If something goes wrong\n\nThe Run Code buttons stay grey: wait a little longer, then reload the page. Your typed work is kept.\nYou see a red error message: read it, check your code for typos (R cares about capital letters, commas and brackets), and try again. Errors are normal, and everyone gets them.\nThe page seems stuck: reload it. If that doesn’t help, try another browser.",
+    "crumbs": [
+      "How to use this site"
+    ]
+  },
+  {
+    "objectID": "worksheets/section2-day1.html",
+    "href": "worksheets/section2-day1.html",
+    "title": "Section 2, Day 1: Getting Started with R",
+    "section": "",
+    "text": "R is a free statistics program. It can organize data, run up-to-date statistical methods and make graphs good enough to publish. Today you will take your first steps with it.\nEverything happens on this page. Each grey box holds R code. Click Run Code to run it. Some boxes have blanks (______) for you to fill in. Your work is saved in this browser automatically. To get back the original code in a box, click Start Over.",
+    "crumbs": [
+      "Section 2",
+      "Day 1: Getting Started with R"
+    ]
+  },
+  {
+    "objectID": "worksheets/section2-day1.html#part-1-r-as-a-calculator",
+    "href": "worksheets/section2-day1.html#part-1-r-as-a-calculator",
+    "title": "Section 2, Day 1: Getting Started with R",
+    "section": "Part 1: R as a calculator",
+    "text": "Part 1: R as a calculator\nAt its simplest, R is a calculator. You type a command, R runs it and shows the answer. Run this box.\n\n\n\n\n\n\n\n\nsqrt() is a function: a named tool that does one job. You put its input inside the parentheses. sqrt() gives the square root.\nYour turn. Fill in the blank to find the square root of 144.\n\n\n\n\n\n\n\n\n\nReplace ______ with the number you want the square root of.\n\n\n\n\nsqrt(144)\nsqrt(144)\n\n\n\nWhy type commands at all? Many programs let you click through menus instead. With commands, you keep a written record of every step. Anyone (including you, next month) can run the same commands and get exactly the same results. This is called reproducibility, and it is a big deal in science and business.\nIn your own words, what does reproducibility mean, and why do menus make it harder?",
+    "crumbs": [
+      "Section 2",
+      "Day 1: Getting Started with R"
+    ]
+  },
+  {
+    "objectID": "worksheets/section2-day1.html#part-2-making-and-fixing-mistakes",
+    "href": "worksheets/section2-day1.html#part-2-making-and-fixing-mistakes",
+    "title": "Section 2, Day 1: Getting Started with R",
+    "section": "Part 2: Making (and fixing) mistakes",
+    "text": "Part 2: Making (and fixing) mistakes\nEveryone makes typing mistakes in R. The trick is to read what R tells you. Run this box, which has a mistake in it.\n\n\n\n\n\n\n\n\nR complains. Look carefully at the parentheses: every ( needs a matching ).\nYour turn. Fix the command so it runs.\n\n\n\n\n\n\n\n\n\nCount the opening and closing parentheses. Is one missing at the end?\n\n\n\n\nprint(3 - 9 / 12)\nprint(3 - 9 / 12)\n\n\n\nWhy was the original command a mistake? How could you tell?\n\n\n\nStuck on a function? In RStudio or Colab, type a question mark before its name, such as ?summary, or help(summary). R opens its help page for that function.",
+    "crumbs": [
+      "Section 2",
+      "Day 1: Getting Started with R"
+    ]
+  },
+  {
+    "objectID": "worksheets/section2-day1.html#part-3-loading-a-dataset",
+    "href": "worksheets/section2-day1.html#part-3-loading-a-dataset",
+    "title": "Section 2, Day 1: Getting Started with R",
+    "section": "Part 3: Loading a dataset",
+    "text": "Part 3: Loading a dataset\nToday’s data come from the World Development Indicators published by the World Bank. They describe the countries and territories of the world: their economy, health, education and environment.\nA dataset is a table:\n\neach row is one observation (here, one country or territory);\neach column is one variable (one thing we measured about each country, such as its CO2 emissions).\n\nThe file is saved in Stata format (.dta). The haven package teaches R to read it. The box below loads the data and runs by itself when the page opens.\nThe original column names are very long (for example co2emissionsmetrictonspercapitae). The last part of the box gives three columns short nicknames so they are easier to type: co2, gdppercapita and rural.\n\n\n\n\n\n\n\n\nThe data are now stored under the name wdi. The arrow &lt;- means “save the result under this name.”\nLet’s look at the first few rows.\n\n\n\n\n\n\n\n\nYour turn. The function dim() gives the dimensions of a dataset: the number of rows, then the number of columns. Fill in the blank.\n\n\n\n\n\n\n\n\n\nThe function’s name is in the sentence above the box. Put the name of the dataset inside its parentheses.\n\n\n\n\ndim(wdi)\ndim(wdi)\n\n\n\nHow many observations and how many variables are there? What does one row describe?",
+    "crumbs": [
+      "Section 2",
+      "Day 1: Getting Started with R"
+    ]
+  },
+  {
+    "objectID": "worksheets/section2-day1.html#part-4-describing-the-data-with-numbers",
+    "href": "worksheets/section2-day1.html#part-4-describing-the-data-with-numbers",
+    "title": "Section 2, Day 1: Getting Started with R",
+    "section": "Part 4: Describing the data with numbers",
+    "text": "Part 4: Describing the data with numbers\nA good first step is to summarize each variable. For a numeric variable, summary() reports:\n\nthe smallest value (Min.) and the largest (Max.);\nthe median: the middle value when the countries are lined up from smallest to largest;\nthe mean: the ordinary average;\nthe 1st and 3rd quartiles: a quarter of the countries fall below the 1st quartile, and three quarters below the 3rd;\nNA’s: how many values are missing.\n\nThis box summarizes the first 10 columns. The [, 1:10] part means “all rows, columns 1 to 10.”\n\n\n\n\n\n\n\n\nTo pick out a single column, write the dataset name, a dollar sign $ and the column name, as in wdi$rural.\nYour turn. Summarize GDP per capita (income per person, in US dollars). Fill in the column name.\n\n\n\n\n\n\n\n\n\nUse the short nickname from Part 3: gdppercapita.\n\n\n\n\nsummary(wdi$gdppercapita)\nsummary(wdi$gdppercapita)\n\n\n\nCompare the mean and the median. Which is bigger? What might pull the average up?",
+    "crumbs": [
+      "Section 2",
+      "Day 1: Getting Started with R"
+    ]
+  },
+  {
+    "objectID": "worksheets/section2-day1.html#part-5-two-variables-together",
+    "href": "worksheets/section2-day1.html#part-5-two-variables-together",
+    "title": "Section 2, Day 1: Getting Started with R",
+    "section": "Part 5: Two variables together",
+    "text": "Part 5: Two variables together\nAre richer countries also bigger polluters? Let’s look at CO2 emissions (metric tons per person) and GDP per capita side by side.\n\n\n\n\n\n\n\n\nA scatterplot shows two variables at once: each dot is one country. Its position across the page shows one variable, and its height shows the other.\nYour turn. Make a scatterplot with CO2 across the bottom and GDP per capita up the side. Fill in the two column names.\n\n\n\n\n\n\n\n\n\nThe first name goes across the bottom (x), the second up the side (y). Use co2 and gdppercapita.\n\n\n\n\nplot(wdi$co2, wdi$gdppercapita)\nplot(wdi$co2, wdi$gdppercapita)\n\n\n\nWhat do you see? Is the graph easy to read?\n\n\n\nMost of the dots are squashed into the bottom-left corner, so the graph hides more than it shows. We will fix this in Part 8.",
+    "crumbs": [
+      "Section 2",
+      "Day 1: Getting Started with R"
+    ]
+  },
+  {
+    "objectID": "worksheets/section2-day1.html#part-6-finding-countries-that-meet-a-condition",
+    "href": "worksheets/section2-day1.html#part-6-finding-countries-that-meet-a-condition",
+    "title": "Section 2, Day 1: Getting Started with R",
+    "section": "Part 6: Finding countries that meet a condition",
+    "text": "Part 6: Finding countries that meet a condition\nOften we want only the rows that meet a condition. The dplyr package gives us two handy functions:\n\nfilter() keeps the rows that meet a condition;\nselect() keeps only the columns you name.\n\nThe pipe %&gt;% passes the result of one step to the next. Read it as “and then.”\nYour turn. Which countries emit more than 20 metric tons of CO2 per person? Fill in the number.\n\n\n\n\n\n\n\n\n\nThe condition is “more than 20,” so the blank is a number.\n\n\n\n\nwdi %&gt;%\n  filter(co2 &gt; 20) %&gt;%\n  select(countryname, co2)\nwdi %&gt;%\n  filter(co2 &gt; 20) %&gt;%\n  select(countryname, co2)\n\n\n\nWhat do many of these countries have in common?\n\n\n\nBase R has another way to do the same job: subset(). In one country the average person makes nearly $150,000 a year. Let’s find it.\nYour turn. List the countries with GDP per capita above $100,000. Complete the condition and the column to show.\n\n\n\n\n\n\n\n\n\nWrite 100,000 without the comma: 100000. The second blank is the column you are checking.\n\n\n\n\nsubset(wdi, gdppercapita &gt; 100000, select = c(countryname, gdppercapita))\nsubset(wdi, gdppercapita &gt; 100000, select = c(countryname, gdppercapita))\n\n\n\nWhich country is it? Now look back at the summaries in Part 4: what do you think NA means?",
+    "crumbs": [
+      "Section 2",
+      "Day 1: Getting Started with R"
+    ]
+  },
+  {
+    "objectID": "worksheets/section2-day1.html#part-7-the-shape-of-one-variable",
+    "href": "worksheets/section2-day1.html#part-7-the-shape-of-one-variable",
+    "title": "Section 2, Day 1: Getting Started with R",
+    "section": "Part 7: The shape of one variable",
+    "text": "Part 7: The shape of one variable\nA histogram shows how the values of one variable are spread out. R cuts the range into bins and draws a bar for each bin. A taller bar means more countries fall in that bin.\nHere is the share of each country’s population living in rural areas (percent).\n\n\n\n\n\n\n\n\nYour turn. Make a histogram of CO2 emissions.\n\n\n\n\n\n\n\n\n\nCopy the box above and change the column name: wdi$co2.\n\n\n\n\nhist(wdi$co2)\nhist(wdi$co2)\n\n\n\nYour turn. Now make a histogram of GDP per capita.\n\n\n\n\n\n\n\n\n\nSame as before, with gdppercapita.\n\n\n\n\nhist(wdi$gdppercapita)\nhist(wdi$gdppercapita)\n\n\n\nDescribe the three shapes. Which ones are lopsided? Where is the long tail?",
+    "crumbs": [
+      "Section 2",
+      "Day 1: Getting Started with R"
+    ]
+  },
+  {
+    "objectID": "worksheets/section2-day1.html#part-8-stretching-the-scale-with-logarithms",
+    "href": "worksheets/section2-day1.html#part-8-stretching-the-scale-with-logarithms",
+    "title": "Section 2, Day 1: Getting Started with R",
+    "section": "Part 8: Stretching the scale with logarithms",
+    "text": "Part 8: Stretching the scale with logarithms\nWhen most values are small and a few are huge, a logarithmic scale helps. On a log scale, each equal step is a multiplication instead of an addition: 1, 10, 100, 1,000 are equally spaced. This spreads out the crowded small values and pulls in the extreme ones.\nIn plot(), the option log = \"xy\" puts both axes on a log scale.\nYour turn. Redraw the scatterplot from Part 5 with both axes on a log scale.\n\n\n\n\n\n\n\n\n\nThe letters name the axes to put on a log scale: x, y or both.\n\n\n\n\nplot(wdi$co2, wdi$gdppercapita, log = \"xy\")\nplot(wdi$co2, wdi$gdppercapita, log = \"xy\")\n\n\n\nHow is this plot different from the one in Part 5?\n\n\n\nAnother way is to make new log variables and plot those. The function log() takes the logarithm. Here we save the results as two new columns, then plot them with axis labels (xlab and ylab).\nYour turn. Fill in the blanks to create the log of GDP per capita, then run the box.\n\n\n\n\n\n\n\n\n\nThe second line works just like the first: use log() on gdppercapita.\n\n\n\n\nwdi$logco2   &lt;- log(wdi$co2)\nwdi$loggdppc &lt;- log(wdi$gdppercapita)\n\nplot(wdi$logco2, wdi$loggdppc,\n     xlab = \"Logarithm of CO2 emissions\",\n     ylab = \"Logarithm of GDP per capita\")\nwdi$logco2   &lt;- log(wdi$co2)\nwdi$loggdppc &lt;- log(wdi$gdppercapita)\n\nplot(wdi$logco2, wdi$loggdppc,\n     xlab = \"Logarithm of CO2 emissions\",\n     ylab = \"Logarithm of GDP per capita\")",
+    "crumbs": [
+      "Section 2",
+      "Day 1: Getting Started with R"
+    ]
+  },
+  {
+    "objectID": "worksheets/section2-day1.html#doing-this-in-rstudio-or-colab",
+    "href": "worksheets/section2-day1.html#doing-this-in-rstudio-or-colab",
+    "title": "Section 2, Day 1: Getting Started with R",
+    "section": "Doing this in RStudio or Colab",
+    "text": "Doing this in RStudio or Colab\nOn this page, R runs inside your web browser. In RStudio or Google Colab, the same commands work, with a few differences:\n\nLoad the data from the course website instead of from data/:\nurl &lt;- \"https://raw.githubusercontent.com/moralesmendozar/Stats230/main/data/2-1_WDI%20Selected%20data.dta\"\nwdi &lt;- read_dta(url)\nKeep your commands in a script (File &gt; New File &gt; R Script) so you can save and rerun them. To run a line, put the cursor on it and press Ctrl+Enter (Cmd+Enter on a Mac).\nPress the Up arrow to bring back your last command and edit it.\nIn RStudio, the Environment pane (top right) lists your datasets. Click one to open it in a spreadsheet-like viewer.\nTo quit RStudio, type q(). If it asks about saving the workspace, use q(save = \"no\").\n\nWhen you’re done, type your name below and download your answers.",
+    "crumbs": [
+      "Section 2",
+      "Day 1: Getting Started with R"
+    ]
+  },
+  {
+    "objectID": "worksheets/section1-day1.html",
+    "href": "worksheets/section1-day1.html",
+    "title": "Section 1, Day 1: Where Do Data Come From?",
+    "section": "",
+    "text": "Statistics starts with data. But data can come from very different places, and some sources deserve more trust than others. Today you will look at real datasets and grade them.\nHow this page works. Grey boxes hold R code (R is the statistics program we use in this class). Click Run Code to run a box. Some boxes have blanks (______) for you to fill in. White boxes are for your written answers. Everything you type is saved in this browser. At the end of the page, you can download all your work.",
+    "crumbs": [
+      "Section 1",
+      "Day 1: Where Do Data Come From?"
+    ]
+  },
+  {
+    "objectID": "worksheets/section1-day1.html#part-1-kinds-of-data-sources",
+    "href": "worksheets/section1-day1.html#part-1-kinds-of-data-sources",
+    "title": "Section 1, Day 1: Where Do Data Come From?",
+    "section": "Part 1: Kinds of data sources",
+    "text": "Part 1: Kinds of data sources\nData usually come from one of these sources:\n\nAnecdotes: stories about one person or one case (“my uncle smoked and lived to 95”). Memorable, but not data we can rely on.\nAvailable data: data someone else already collected for another purpose, such as government records or a dataset posted online.\nSample surveys: we ask questions of a sample (part of a group). A census asks everyone in the group.\nObservational studies: we observe and measure, without changing anything.\nExperiments: we deliberately do something (a treatment) to people or things and watch how they respond.\n\nGo to kaggle.com/datasets. Kaggle is a website where people post datasets for anyone to use.\nQuestion 1. The datasets on Kaggle are obvious examples of which kind of data source?",
+    "crumbs": [
+      "Section 1",
+      "Day 1: Where Do Data Come From?"
+    ]
+  },
+  {
+    "objectID": "worksheets/section1-day1.html#part-2-grade-five-datasets",
+    "href": "worksheets/section1-day1.html#part-2-grade-five-datasets",
+    "title": "Section 1, Day 1: Where Do Data Come From?",
+    "section": "Part 2: Grade five datasets",
+    "text": "Part 2: Grade five datasets\nPick five Kaggle datasets that you find interesting. For each one, write:\n\nits name;\nthe kind of source (survey, observational study, experiment, …);\na trustworthiness grade (A, B, C, D or F);\na grade for its ability to say something about causation;\na grade for how symmetric its numeric variables look.\n\nQuestions 2–5 below will help you decide the grades.\nDataset 1\n\n\n\nDataset 2\n\n\n\nDataset 3\n\n\n\nDataset 4\n\n\n\nDataset 5\n\n\n\nQuestion 2. Are your datasets from experiments or from observational studies? If observational, were the data collected first hand (by the people doing the observing) or second hand (for example, by summarizing other sources)?\n\n\n\nQuestion 3. Which datasets seem more trustworthy to you, and why? Is there a possible source of bias? Bias means a systematic difference between the truth and the numbers recorded: the numbers are off in the same direction again and again. If there is bias, which way would it push the results?",
+    "crumbs": [
+      "Section 1",
+      "Day 1: Where Do Data Come From?"
+    ]
+  },
+  {
+    "objectID": "worksheets/section1-day1.html#part-3-can-the-data-say-what-causes-what",
+    "href": "worksheets/section1-day1.html#part-3-can-the-data-say-what-causes-what",
+    "title": "Section 1, Day 1: Where Do Data Come From?",
+    "section": "Part 3: Can the data say what causes what?",
+    "text": "Part 3: Can the data say what causes what?\nIn most datasets, each row is one individual (a person, a product, a country…) and each column is a variable (something measured about each individual). For example, in a dataset about watches, each row is a brand, and the columns might be price, sales, advertising spending and celebrity endorsements.\nThere are several ways two variables x and y can be related:\n\nDirect causation: x causes y. (A celebrity endorsement raises sales.)\nMutual causation: x and y cause each other. (Price affects sales, and sales affect price.)\nCommon response: a third variable z causes both x and y. (An endorsement raises both price and sales.)\nConfounding: a third variable z is mixed up with x, so we cannot tell whether x or z is affecting y.\n\nQuestion 4a. Does one of your datasets include variables that could be in a direct-causation relation? Which ones?\n\n\n\nQuestion 4b. Can you find an example of mutual causation or common response in your datasets?\n\n\n\nQuestion 4c. Can you find an example of possible confounding?",
+    "crumbs": [
+      "Section 1",
+      "Day 1: Where Do Data Come From?"
+    ]
+  },
+  {
+    "objectID": "worksheets/section1-day1.html#part-4-the-shape-of-a-variable",
+    "href": "worksheets/section1-day1.html#part-4-the-shape-of-a-variable",
+    "title": "Section 1, Day 1: Where Do Data Come From?",
+    "section": "Part 4: The shape of a variable",
+    "text": "Part 4: The shape of a variable\nOn Kaggle, numeric columns have a little graph at the top called a histogram. A histogram splits the values into ranges (“bins”) and draws a bar for each range. The taller the bar, the more rows fall in that range.\nHistograms show the shape of a variable:\n\nsymmetric: the left and right sides look alike, often like a bell;\nright-skewed: most values are small, with a long tail to the right (a few very large values);\nleft-skewed: most values are large, with a long tail to the left.\n\nLet’s look at a real Kaggle dataset: the nutrition facts of all 141 items on the McDonald’s menu in India. The box below loads it. It runs by itself when the page opens.\n\n\n\n\n\n\n\n\nRun this box to see the first rows. Each row is a menu item. The columns are its category, its name, the serving size, and nutrition facts: energy (calories), protein, fats, cholesterol, carbohydrates, sugars and sodium.\n\n\n\n\n\n\n\n\nNow a histogram of the calories (energy) of each item. Click Run Code.\n\n\n\n\n\n\n\n\nmenu$energy means “the energy column of the menu data.” hist() draws the histogram.\nYour turn. Make a histogram of the sodium (salt) in each item. Fill in the blank with the column name, then run the box.\n\n\n\n\n\n\n\n\n\nThe column is called sodium. Replace ______ with it.\n\n\n\n\nhist(menu$sodium)\nhist(menu$sodium)\n\n\n\nQuestion 5a. Is calories (energy) symmetric, right-skewed or left-skewed? What about sodium?\n\n\n\nA good use of a histogram is to find problems in the data, such as a number typed wrongly. Here is the trans fat in each item.\nYour turn. Make a histogram of trans fat. The column is called trans_fat.\n\n\n\n\n\n\n\n\n\nReplace ______ with trans_fat.\n\n\n\n\nhist(menu$trans_fat)\nhist(menu$trans_fat)\n\n\n\nStrange picture! Almost every item is in the first bar, and there is one lonely bar far to the right. Let’s find that item. This box sorts the menu from most to least trans fat and shows the top 3 rows, with the item’s total fat and trans fat.\n\n\n\n\n\n\n\n\nQuestion 5b. Trans fat is one kind of fat, so it can never be larger than the total fat. What do you notice about the top item? What probably happened?\n\n\n\nQuestion 5c. To do statistics, we need numbers. Variables that are text are not much use in this class, and variables with only a few values (such as only 0 and 1) are of limited use. The best variables take many values. Look back at head(menu). Which columns are text? Which are numbers that take many values?",
+    "crumbs": [
+      "Section 1",
+      "Day 1: Where Do Data Come From?"
+    ]
+  },
+  {
+    "objectID": "worksheets/section1-day1.html#part-5-in-your-own-words",
+    "href": "worksheets/section1-day1.html#part-5-in-your-own-words",
+    "title": "Section 1, Day 1: Where Do Data Come From?",
+    "section": "Part 5: In your own words",
+    "text": "Part 5: In your own words\nA. Why don’t we like anecdotes as a source of information?\n\n\n\nB. What is a sample survey, as opposed to a census? Which one is more trustworthy? Which one is cheaper?\n\n\n\nC. Why are experiments more trustworthy than observational studies?\n\n\n\nD. Which is more common in the real world: experiments or observational studies? Why?\n\n\n\nE. Define “treatment” in the context of an experiment.\n\n\n\nF. Give an example of a situation that has a lurking variable (a variable that is not in the data but affects the relation between the variables we study).\n\n\n\nG. Give an example of a situation with confounding.\n\n\n\nWhen you are done, type your name below and save your work.",
+    "crumbs": [
+      "Section 1",
+      "Day 1: Where Do Data Come From?"
+    ]
+  }
+]
