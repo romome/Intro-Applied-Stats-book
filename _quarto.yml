@@ -10,6 +10,9 @@ project:
 website:
   title: "Applied Statistics with R"
   page-navigation: true
+  page-footer:
+    left: "© 2026 Rodrigo Morales Mendoza. All rights reserved."
+    right: "[Data sources and credits](/data-sources.qmd)"
   sidebar:
     style: docked
     search: true
@@ -24,6 +27,8 @@ website:
         contents:
           - text: "Day 1: Getting Started with R"
             href: worksheets/section2-day1.qmd
+      - text: "Data sources and credits"
+        href: data-sources.qmd
 
 format:
   html:

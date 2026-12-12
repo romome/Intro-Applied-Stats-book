@@ -1,0 +1,25 @@
+---
+title: "Data Sources and Credits"
+format: html
+---
+
+The text, worksheets and code on this site are © 2026 Rodrigo Morales
+Mendoza. All rights reserved.
+
+The datasets used in the worksheets are **not** covered by that notice. They
+belong to their original creators. They are included here only so that the
+worksheets can run in your browser, for teaching. If you want to use a
+dataset for anything else, get it from its original source and follow that
+source's terms.
+
+| Dataset | File | Used in | Original source |
+|---------|------|---------|-----------------|
+| McDonald's India menu nutrition facts | `india_menu.csv` | Section 1, Day 1 | Deep Contractor, [Kaggle](https://www.kaggle.com/datasets/deepcontractor/mcdonalds-india-menu-nutrition-facts), scraped from the McDonald's India website |
+| World Development Indicators (selected variables) | `WDI_selected.dta` | Section 2, Day 1 | [The World Bank, World Development Indicators](https://databank.worldbank.org/source/world-development-indicators), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+McDonald's is a trademark of its owner. This site is not affiliated with or
+endorsed by McDonald's or the World Bank.
+
+The interactive code boxes use [Quarto](https://quarto.org),
+[Quarto Live](https://r-wasm.github.io/quarto-live/) and
+[webR](https://docs.r-wasm.org/webr/latest/).
