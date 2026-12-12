@@ -1,0 +1,74 @@
+---
+title: "How to Use This Site"
+format: html
+---
+
+Welcome! This site holds the worksheets for our course, one for each class
+day. Each worksheet explains a statistical idea and then lets you try it
+yourself with real data, using **R**, the statistics program we use in this
+class.
+
+You don't need to install anything. R runs inside your web browser.
+
+## Finding today's worksheet
+
+Use the menu on the left. Click a **section**, then click the **day**. On a
+phone, the menu is behind the ☰ button at the top of the page.
+
+## Before you start
+
+- **Use a computer if you can,** with an up-to-date Chrome, Firefox, Edge
+  or Safari. Phones work, but typing code on them is hard.
+- **Don't use a private or incognito window.** Your work is saved in your
+  browser, and a private window forgets it when you close it.
+- **Use the same computer and browser each time** if you want to come back
+  to your work later.
+
+## Working through a worksheet
+
+1. **Wait for R to load.** When you open a worksheet, R needs a few seconds
+   (sometimes up to a minute the first time) to start. It is ready when the
+   blue **Run Code** buttons stop being greyed out.
+2. **Read first, then run.** Each part explains an idea before showing any
+   code. Grey boxes hold R code. Click **Run Code** to run a box, and the
+   result appears just below it.
+3. **Fill in the blanks.** Some boxes have blanks (`______`) or are empty.
+   Type your code in the box and click **Run Code** again. You can run a box
+   as many times as you like. **Start Over** puts the box back the way it
+   was.
+4. **Stuck?** Many exercises have a **Show Hint** button. In the early
+   sections, after the hint you will also find **Show Solution**. Try on your
+   own first: that's how you learn. Later in the course there is less help,
+   because by then you can do more on your own.
+5. **Answer the questions in words.** After many results, a question asks
+   what the numbers mean. Type your answer in the white box below the
+   question. Explaining results in plain words is as important as the code.
+
+## Your work is saved as you go
+
+Everything you type in the code boxes and the answer boxes is saved in your
+browser. If you close the page and open it again later (on the same computer
+and browser), your work will still be there.
+
+## Handing in your work
+
+At the bottom of every worksheet there is a box called **Save my R code and
+answers**.
+
+1. Type your name.
+2. Click the button. A file ending in `.R` downloads to your computer. It
+   contains all your code and your written answers.
+3. Upload that file to the course site, as your instructor tells you.
+
+You can open the `.R` file in any text editor to check it before you upload
+it.
+
+## If something goes wrong
+
+- **The Run Code buttons stay grey:** wait a little longer, then reload the
+  page. Your typed work is kept.
+- **You see a red error message:** read it, check your code for typos
+  (R cares about capital letters, commas and brackets), and try again.
+  Errors are normal, and everyone gets them.
+- **The page seems stuck:** reload it. If that doesn't help, try another
+  browser.

@@ -1,0 +1,499 @@
+---
+title: "Section 2, Day 1: Getting Started with R"
+format: live-html
+engine: knitr
+include-after-body: ../download-answers.html
+webr:
+  packages:
+    - haven
+    - dplyr
+resources:
+  - data/WDI_selected.dta
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+<!-- STUDENT VERSION (guidance level 2), derived from section2-day1-solution.qmd. Edit the master, then re-derive with tools/derive_student.py. -->
+
+**R** is a free statistics program. It can organize data, run up-to-date
+statistical methods and make graphs good enough to publish. Today you will
+take your first steps with it.
+
+**Everything happens on this page.** Each grey box holds R code. Click
+**Run Code** to run it. Some boxes have blanks (`______`) for you to fill in.
+Your work is saved in this browser automatically. To get back the original
+code in a box, click **Start Over**.
+
+## Part 1: R as a calculator
+
+At its simplest, R is a calculator. You type a **command**, R runs it and
+shows the answer. Run this box.
+
+```{webr}
+2 + 2
+sqrt(4)
+```
+
+`sqrt()` is a **function**: a named tool that does one job. You put its
+input inside the parentheses. `sqrt()` gives the square root.
+
+**Your turn.** Fill in the blank to find the square root of 144.
+
+```{webr}
+#| exercise: ex_sqrt
+#| persist: true
+sqrt(______)
+```
+
+::: { .hint exercise="ex_sqrt" }
+Replace `______` with the number you want the square root of.
+:::
+
+::: { .solution exercise="ex_sqrt" }
+```{webr}
+#| exercise: ex_sqrt
+#| solution: true
+sqrt(144)
+```
+:::
+
+**Why type commands at all?** Many programs let you click through menus
+instead. With commands, you keep a written record of every step. Anyone
+(including you, next month) can run the same commands and get exactly the
+same results. This is called **reproducibility**, and it is a big deal in
+science and business.
+
+In your own words, what does reproducibility mean, and why do menus make it
+harder?
+
+::: {.written-answer}
+:::
+
+## Part 2: Making (and fixing) mistakes
+
+Everyone makes typing mistakes in R. The trick is to read what R tells you.
+Run this box, which has a mistake in it.
+
+```{webr}
+print(3 - 9 / 12
+```
+
+R complains. Look carefully at the parentheses: every `(` needs a matching
+`)`.
+
+**Your turn.** Fix the command so it runs.
+
+```{webr}
+#| exercise: ex_fix
+#| persist: true
+print(3 - 9 / 12
+```
+
+::: { .hint exercise="ex_fix" }
+Count the opening and closing parentheses. Is one missing at the end?
+:::
+
+::: { .solution exercise="ex_fix" }
+```{webr}
+#| exercise: ex_fix
+#| solution: true
+print(3 - 9 / 12)
+```
+:::
+
+Why was the original command a mistake? How could you tell?
+
+::: {.written-answer}
+:::
+
+**Stuck on a function?** In RStudio or Colab, type a question mark before
+its name, such as `?summary`, or `help(summary)`. R opens its help page for
+that function.
+
+## Part 3: Loading a dataset
+
+Today's data come from the **World Development Indicators** published by
+the World Bank. They describe the countries and territories of the world:
+their economy, health, education and environment.
+
+A dataset is a table:
+
+- each **row** is one **observation** (here, one country or territory);
+- each **column** is one **variable** (one thing we measured about each
+  country, such as its CO2 emissions).
+
+The file is saved in Stata format (`.dta`). The `haven` package teaches R
+to read it. The box below loads the data and runs by itself when the page
+opens.
+
+The original column names are very long (for example
+`co2emissionsmetrictonspercapitae`). The last part of the box gives three
+columns short nicknames so they are easier to type: `co2`, `gdppercapita`
+and `rural`.
+
+```{webr}
+#| edit: false
+#| output: false
+library(haven)
+library(dplyr)
+
+wdi <- read_dta("data/WDI_selected.dta")
+
+wdi <- rename(wdi,
+              co2          = co2emissionsmetrictonspercapitae,
+              gdppercapita = gdppercapitaconstant2010usnygdpp,
+              rural        = ruralpopulationoftotalpopulation)
+```
+
+The data are now stored under the name `wdi`. The arrow `<-` means "save
+the result under this name."
+
+Let's look at the first few rows.
+
+```{webr}
+head(wdi)
+```
+
+**Your turn.** The function `dim()` gives the **dim**ensions of a dataset:
+the number of rows, then the number of columns. Fill in the blank.
+
+```{webr}
+#| exercise: ex_dim
+#| persist: true
+______(wdi)
+```
+
+::: { .hint exercise="ex_dim" }
+The function's name is in the sentence above the box. Put the name of the
+dataset inside its parentheses.
+:::
+
+::: { .solution exercise="ex_dim" }
+```{webr}
+#| exercise: ex_dim
+#| solution: true
+dim(wdi)
+```
+:::
+
+How many observations and how many variables are there? What does one row
+describe?
+
+::: {.written-answer}
+:::
+
+## Part 4: Describing the data with numbers
+
+A good first step is to **summarize** each variable. For a numeric
+variable, `summary()` reports:
+
+- the smallest value (**Min.**) and the largest (**Max.**);
+- the **median**: the middle value when the countries are lined up from
+  smallest to largest;
+- the **mean**: the ordinary average;
+- the **1st** and **3rd quartiles**: a quarter of the countries fall below
+  the 1st quartile, and three quarters below the 3rd;
+- **NA's**: how many values are missing.
+
+This box summarizes the first 10 columns. The `[, 1:10]` part means "all
+rows, columns 1 to 10."
+
+```{webr}
+summary(wdi[, 1:10])
+```
+
+To pick out a **single** column, write the dataset name, a dollar sign `$`
+and the column name, as in `wdi$rural`.
+
+**Your turn.** Summarize GDP per capita (income per person, in US dollars).
+Fill in the column name.
+
+```{webr}
+#| exercise: ex_sum_gdp
+#| persist: true
+summary(wdi$______)
+```
+
+::: { .hint exercise="ex_sum_gdp" }
+Use the short nickname from Part 3: `gdppercapita`.
+:::
+
+::: { .solution exercise="ex_sum_gdp" }
+```{webr}
+#| exercise: ex_sum_gdp
+#| solution: true
+summary(wdi$gdppercapita)
+```
+:::
+
+Compare the mean and the median. Which is bigger? What might pull the
+average up?
+
+::: {.written-answer}
+:::
+
+## Part 5: Two variables together
+
+Are richer countries also bigger polluters? Let's look at CO2 emissions
+(metric tons per person) and GDP per capita side by side.
+
+```{webr}
+summary(wdi[, c("co2", "gdppercapita")])
+```
+
+A **scatterplot** shows two variables at once: each dot is one country.
+Its position across the page shows one variable, and its height shows the
+other.
+
+**Your turn.** Make a scatterplot with CO2 across the bottom and GDP per
+capita up the side. Fill in the two column names.
+
+```{webr}
+#| exercise: ex_scatter
+#| persist: true
+plot(wdi$______, wdi$______)
+```
+
+::: { .hint exercise="ex_scatter" }
+The first name goes across the bottom (x), the second up the side (y). Use
+`co2` and `gdppercapita`.
+:::
+
+::: { .solution exercise="ex_scatter" }
+```{webr}
+#| exercise: ex_scatter
+#| solution: true
+plot(wdi$co2, wdi$gdppercapita)
+```
+:::
+
+What do you see? Is the graph easy to read?
+
+::: {.written-answer}
+:::
+
+Most of the dots are squashed into the bottom-left corner, so the graph
+hides more than it shows. We will fix this in Part 8.
+
+## Part 6: Finding countries that meet a condition
+
+Often we want only the rows that meet a condition. The `dplyr` package
+gives us two handy functions:
+
+- `filter()` keeps the **rows** that meet a condition;
+- `select()` keeps only the **columns** you name.
+
+The pipe `%>%` passes the result of one step to the next. Read it as
+"and then."
+
+**Your turn.** Which countries emit more than 20 metric tons of CO2 per
+person? Fill in the number.
+
+```{webr}
+#| exercise: ex_filter
+#| persist: true
+wdi %>%
+  filter(co2 > ______) %>%
+  select(countryname, co2)
+```
+
+::: { .hint exercise="ex_filter" }
+The condition is "more than 20," so the blank is a number.
+:::
+
+::: { .solution exercise="ex_filter" }
+```{webr}
+#| exercise: ex_filter
+#| solution: true
+wdi %>%
+  filter(co2 > 20) %>%
+  select(countryname, co2)
+```
+:::
+
+What do many of these countries have in common?
+
+::: {.written-answer}
+:::
+
+Base R has another way to do the same job: `subset()`. In one country the
+average person makes nearly \$150,000 a year. Let's find it.
+
+**Your turn.** List the countries with GDP per capita above \$100,000.
+Complete the condition and the column to show.
+
+```{webr}
+#| exercise: ex_subset
+#| persist: true
+subset(wdi, gdppercapita > ______, select = c(countryname, ______))
+```
+
+::: { .hint exercise="ex_subset" }
+Write 100,000 without the comma: `100000`. The second blank is the column
+you are checking.
+:::
+
+::: { .solution exercise="ex_subset" }
+```{webr}
+#| exercise: ex_subset
+#| solution: true
+subset(wdi, gdppercapita > 100000, select = c(countryname, gdppercapita))
+```
+:::
+
+Which country is it? Now look back at the summaries in Part 4: what do you
+think `NA` means?
+
+::: {.written-answer}
+:::
+
+## Part 7: The shape of one variable
+
+A **histogram** shows how the values of one variable are spread out. R cuts
+the range into bins and draws a bar for each bin. A taller bar means more
+countries fall in that bin.
+
+Here is the share of each country's population living in rural areas
+(percent).
+
+```{webr}
+hist(wdi$rural)
+```
+
+**Your turn.** Make a histogram of CO2 emissions.
+
+```{webr}
+#| exercise: ex_hist_co2
+#| persist: true
+hist(______)
+```
+
+::: { .hint exercise="ex_hist_co2" }
+Copy the box above and change the column name: `wdi$co2`.
+:::
+
+::: { .solution exercise="ex_hist_co2" }
+```{webr}
+#| exercise: ex_hist_co2
+#| solution: true
+hist(wdi$co2)
+```
+:::
+
+**Your turn.** Now make a histogram of GDP per capita.
+
+```{webr}
+#| exercise: ex_hist_gdp
+#| persist: true
+hist(______)
+```
+
+::: { .hint exercise="ex_hist_gdp" }
+Same as before, with `gdppercapita`.
+:::
+
+::: { .solution exercise="ex_hist_gdp" }
+```{webr}
+#| exercise: ex_hist_gdp
+#| solution: true
+hist(wdi$gdppercapita)
+```
+:::
+
+Describe the three shapes. Which ones are lopsided? Where is the long
+tail?
+
+::: {.written-answer}
+:::
+
+## Part 8: Stretching the scale with logarithms
+
+When most values are small and a few are huge, a **logarithmic scale**
+helps. On a log scale, each equal step is a multiplication instead of an
+addition: 1, 10, 100, 1,000 are equally spaced. This spreads out the
+crowded small values and pulls in the extreme ones.
+
+In `plot()`, the option `log = "xy"` puts both axes on a log scale.
+
+**Your turn.** Redraw the scatterplot from Part 5 with both axes on a log
+scale.
+
+```{webr}
+#| exercise: ex_logplot
+#| persist: true
+plot(wdi$co2, wdi$gdppercapita, log = "______")
+```
+
+::: { .hint exercise="ex_logplot" }
+The letters name the axes to put on a log scale: x, y or both.
+:::
+
+::: { .solution exercise="ex_logplot" }
+```{webr}
+#| exercise: ex_logplot
+#| solution: true
+plot(wdi$co2, wdi$gdppercapita, log = "xy")
+```
+:::
+
+How is this plot different from the one in Part 5?
+
+::: {.written-answer}
+:::
+
+Another way is to make new **log variables** and plot those. The function
+`log()` takes the logarithm. Here we save the results as two new columns,
+then plot them with axis labels (`xlab` and `ylab`).
+
+**Your turn.** Fill in the blanks to create the log of GDP per capita, then
+run the box.
+
+```{webr}
+#| exercise: ex_logvars
+#| persist: true
+wdi$logco2   <- log(wdi$co2)
+wdi$loggdppc <- ______(wdi$______)
+
+plot(wdi$logco2, wdi$loggdppc,
+     xlab = "Logarithm of CO2 emissions",
+     ylab = "Logarithm of GDP per capita")
+```
+
+::: { .hint exercise="ex_logvars" }
+The second line works just like the first: use `log()` on
+`gdppercapita`.
+:::
+
+::: { .solution exercise="ex_logvars" }
+```{webr}
+#| exercise: ex_logvars
+#| solution: true
+wdi$logco2   <- log(wdi$co2)
+wdi$loggdppc <- log(wdi$gdppercapita)
+
+plot(wdi$logco2, wdi$loggdppc,
+     xlab = "Logarithm of CO2 emissions",
+     ylab = "Logarithm of GDP per capita")
+```
+:::
+
+## Doing this in RStudio or Colab
+
+On this page, R runs inside your web browser. In RStudio or Google Colab,
+the same commands work, with a few differences:
+
+- Load the data from the course website instead of from `data/`:
+  ```r
+  url <- "https://raw.githubusercontent.com/moralesmendozar/Stats230/main/data/2-1_WDI%20Selected%20data.dta"
+  wdi <- read_dta(url)
+  ```
+- Keep your commands in a **script** (File > New File > R Script) so you
+  can save and rerun them. To run a line, put the cursor on it and press
+  **Ctrl+Enter** (**Cmd+Enter** on a Mac).
+- Press the **Up arrow** to bring back your last command and edit it.
+- In RStudio, the **Environment** pane (top right) lists your datasets.
+  Click one to open it in a spreadsheet-like viewer.
+- To quit RStudio, type `q()`. If it asks about saving the workspace,
+  use `q(save = "no")`.
+
+When you're done, type your name below and download your answers.

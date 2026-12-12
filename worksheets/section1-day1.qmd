@@ -1,0 +1,294 @@
+---
+title: "Section 1, Day 1: Where Do Data Come From?"
+format: live-html
+engine: knitr
+include-after-body: ../download-answers.html
+resources:
+  - data/india_menu.csv
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+<!-- STUDENT VERSION (guidance level 1), derived from section1-day1-solution.qmd. Edit the master, then re-derive with tools/derive_student.py. -->
+
+Statistics starts with data. But data can come from very different places,
+and some sources deserve more trust than others. Today you will look at real
+datasets and grade them.
+
+**How this page works.** Grey boxes hold R code (R is the statistics program
+we use in this class). Click **Run Code** to run a box. Some boxes have
+blanks (`______`) for you to fill in. White boxes are for your written
+answers. Everything you type is saved in this browser. At the end of the
+page, you can download all your work.
+
+## Part 1: Kinds of data sources
+
+Data usually come from one of these sources:
+
+- **Anecdotes**: stories about one person or one case ("my uncle smoked and
+  lived to 95"). Memorable, but not data we can rely on.
+- **Available data**: data someone else already collected for another
+  purpose, such as government records or a dataset posted online.
+- **Sample surveys**: we ask questions of a **sample** (part of a group).
+  A **census** asks everyone in the group.
+- **Observational studies**: we observe and measure, without changing
+  anything.
+- **Experiments**: we deliberately **do something** (a **treatment**) to
+  people or things and watch how they respond.
+
+Go to [kaggle.com/datasets](https://www.kaggle.com/datasets). Kaggle is a
+website where people post datasets for anyone to use.
+
+**Question 1.** The datasets on Kaggle are obvious examples of which kind of
+data source?
+
+::: {.written-answer}
+:::
+
+## Part 2: Grade five datasets
+
+Pick **five** Kaggle datasets that you find interesting. For each one, write:
+
+1. its **name**;
+2. the **kind of source** (survey, observational study, experiment, ...);
+3. a **trustworthiness** grade (A, B, C, D or F);
+4. a grade for its ability to **say something about causation**;
+5. a grade for how **symmetric** its numeric variables look.
+
+Questions 2–5 below will help you decide the grades.
+
+**Dataset 1**
+
+::: {.written-answer}
+:::
+
+**Dataset 2**
+
+::: {.written-answer}
+:::
+
+**Dataset 3**
+
+::: {.written-answer}
+:::
+
+**Dataset 4**
+
+::: {.written-answer}
+:::
+
+**Dataset 5**
+
+::: {.written-answer}
+:::
+
+**Question 2.** Are your datasets from experiments or from observational
+studies? If observational, were the data collected **first hand** (by the
+people doing the observing) or **second hand** (for example, by summarizing
+other sources)?
+
+::: {.written-answer}
+:::
+
+**Question 3.** Which datasets seem more trustworthy to you, and why? Is
+there a possible source of **bias**? Bias means a *systematic* difference
+between the truth and the numbers recorded: the numbers are off in the same
+direction again and again. If there is bias, which way would it push the
+results?
+
+::: {.written-answer}
+:::
+
+## Part 3: Can the data say what causes what?
+
+In most datasets, each **row** is one **individual** (a person, a product,
+a country...) and each **column** is a **variable** (something measured
+about each individual). For example, in a dataset about watches, each row
+is a brand, and the columns might be price, sales, advertising spending and
+celebrity endorsements.
+
+There are several ways two variables x and y can be related:
+
+- **Direct causation**: x causes y. (A celebrity endorsement raises sales.)
+- **Mutual causation**: x and y cause each other. (Price affects sales, and
+  sales affect price.)
+- **Common response**: a third variable z causes both x and y. (An
+  endorsement raises both price and sales.)
+- **Confounding**: a third variable z is mixed up with x, so we cannot tell
+  whether x or z is affecting y.
+
+**Question 4a.** Does one of your datasets include variables that could be
+in a **direct-causation** relation? Which ones?
+
+::: {.written-answer}
+:::
+
+**Question 4b.** Can you find an example of **mutual causation** or
+**common response** in your datasets?
+
+::: {.written-answer}
+:::
+
+**Question 4c.** Can you find an example of possible **confounding**?
+
+::: {.written-answer}
+:::
+
+## Part 4: The shape of a variable
+
+On Kaggle, numeric columns have a little graph at the top called a
+**histogram**. A histogram splits the values into ranges ("bins") and draws
+a bar for each range. The taller the bar, the more rows fall in that range.
+
+Histograms show the **shape** of a variable:
+
+- **symmetric**: the left and right sides look alike, often like a bell;
+- **right-skewed**: most values are small, with a long tail to the right
+  (a few very large values);
+- **left-skewed**: most values are large, with a long tail to the left.
+
+Let's look at a real Kaggle dataset: the nutrition facts of all 141 items
+on the McDonald's menu in India. The box below loads it. It runs by itself
+when the page opens.
+
+```{webr}
+#| edit: false
+#| output: false
+menu <- read.csv("data/india_menu.csv")
+```
+
+Run this box to see the first rows. Each row is a menu item. The columns
+are its category, its name, the serving size, and nutrition facts: energy
+(calories), protein, fats, cholesterol, carbohydrates, sugars and sodium.
+
+```{webr}
+head(menu)
+```
+
+Now a histogram of the calories (`energy`) of each item. Click **Run Code**.
+
+```{webr}
+hist(menu$energy)
+```
+
+`menu$energy` means "the `energy` column of the `menu` data." `hist()`
+draws the histogram.
+
+**Your turn.** Make a histogram of the **sodium** (salt) in each item.
+Fill in the blank with the column name, then run the box.
+
+```{webr}
+#| exercise: ex_hist_sodium
+#| persist: true
+hist(menu$______)
+```
+
+::: { .hint exercise="ex_hist_sodium" }
+The column is called `sodium`. Replace `______` with it.
+:::
+
+::: { .solution exercise="ex_hist_sodium" }
+```{webr}
+#| exercise: ex_hist_sodium
+#| solution: true
+hist(menu$sodium)
+```
+:::
+
+**Question 5a.** Is calories (energy) symmetric, right-skewed or
+left-skewed? What about sodium?
+
+::: {.written-answer}
+:::
+
+A good use of a histogram is to **find problems in the data**, such as a
+number typed wrongly. Here is the **trans fat** in each item.
+
+**Your turn.** Make a histogram of trans fat. The column is called
+`trans_fat`.
+
+```{webr}
+#| exercise: ex_hist_trans
+#| persist: true
+hist(menu$______)
+```
+
+::: { .hint exercise="ex_hist_trans" }
+Replace `______` with `trans_fat`.
+:::
+
+::: { .solution exercise="ex_hist_trans" }
+```{webr}
+#| exercise: ex_hist_trans
+#| solution: true
+hist(menu$trans_fat)
+```
+:::
+
+Strange picture! Almost every item is in the first bar, and there is one
+lonely bar far to the right. Let's find that item. This box sorts the menu
+from most to least trans fat and shows the top 3 rows, with the item's
+total fat and trans fat.
+
+```{webr}
+head(menu[order(-menu$trans_fat), c("item", "total_fat", "trans_fat")], 3)
+```
+
+**Question 5b.** Trans fat is one kind of fat, so it can never be larger
+than the total fat. What do you notice about the top item? What probably
+happened?
+
+::: {.written-answer}
+:::
+
+**Question 5c.** To do statistics, we need numbers. Variables that are
+text are not much use in this class, and variables with only a few values
+(such as only 0 and 1) are of limited use. The best variables take many
+values. Look back at `head(menu)`. Which columns are text? Which are
+numbers that take many values?
+
+::: {.written-answer}
+:::
+
+## Part 5: In your own words
+
+**A.** Why don't we like anecdotes as a source of information?
+
+::: {.written-answer}
+:::
+
+**B.** What is a sample survey, as opposed to a census? Which one is more
+trustworthy? Which one is cheaper?
+
+::: {.written-answer}
+:::
+
+**C.** Why are experiments more trustworthy than observational studies?
+
+::: {.written-answer}
+:::
+
+**D.** Which is more common in the real world: experiments or
+observational studies? Why?
+
+::: {.written-answer}
+:::
+
+**E.** Define "treatment" in the context of an experiment.
+
+::: {.written-answer}
+:::
+
+**F.** Give an example of a situation that has a **lurking variable** (a
+variable that is not in the data but affects the relation between the
+variables we study).
+
+::: {.written-answer}
+:::
+
+**G.** Give an example of a situation with **confounding**.
+
+::: {.written-answer}
+:::
+
+When you are done, type your name below and save your work.

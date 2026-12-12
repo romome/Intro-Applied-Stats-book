@@ -1,0 +1,65 @@
+<style>
+textarea.written-answer-box {
+  width: 100%; min-height: 4.5em; margin: 0.4em 0 1.2em 0; padding: 0.5em;
+  border: 1px solid #9ab; border-radius: 6px; font: inherit; background: #fbfdff;
+}
+</style>
+<div style="margin-top:2.5em;padding:1.2em;border:1px solid #bbb;border-radius:8px;">
+  <h2>Save my R code and answers</h2>
+  <p>Type your name and click the button. A file with all your code and your
+  written answers will download to your computer. Upload that file to the
+  course site.</p>
+  <label>Your name: <input id="student-name" type="text" style="margin-right:1em;"></label>
+  <button id="download-answers" type="button">Save my R code and answers</button>
+</div>
+<script>
+(function () {
+  // Turn every empty  ::: {.written-answer}  div into a text box that is
+  // saved in this browser, like the code boxes.
+  document.querySelectorAll('div.written-answer').forEach(function (div, i) {
+    var key = 'written-answer:' + location.pathname + ':' + (div.id || i);
+    var box = document.createElement('textarea');
+    box.className = 'written-answer-box';
+    box.placeholder = 'Type your answer here...';
+    box.value = localStorage.getItem(key) || '';
+    box.addEventListener('input', function () { localStorage.setItem(key, box.value); });
+    div.appendChild(box);
+  });
+
+  document.getElementById('download-answers').addEventListener('click', function () {
+    var name = document.getElementById('student-name').value.trim();
+    if (!name) { document.getElementById('student-name').focus(); return; }
+    var title = document.title;
+    var out = ['# ' + title, '# Student: ' + name,
+               '# Downloaded: ' + new Date().toLocaleString(), ''];
+    var heading = '', code = 0, written = 0;
+    document.querySelectorAll('h2, .cm-editor, textarea.written-answer-box').forEach(function (el) {
+      if (el.tagName === 'H2') { heading = el.textContent.trim(); code = 0; written = 0; return; }
+      if (el.tagName === 'TEXTAREA') {
+        written++;
+        out.push('# ---- ' + heading + ' (written answer ' + written + ') ----');
+        var txt = el.value.trim();
+        out.push(txt === '' ? '# (left empty)' :
+                 txt.split('\n').map(function (l) { return '# ' + l; }).join('\n'));
+        out.push('');
+        return;
+      }
+      code++;
+      var src = Array.from(el.querySelectorAll('.cm-line'))
+                     .map(function (l) { return l.textContent; }).join('\n');
+      out.push('# ---- ' + heading + ' (code box ' + code + ') ----');
+      out.push(src.trim() === '' ? '# (left empty)' : src);
+      out.push('');
+    });
+    var clean = function (s) { return s.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, ''); };
+    var blob = new Blob([out.join('\n')], { type: 'text/plain' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = clean(name) + '_' + clean(title) + '.R';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+})();
+</script>

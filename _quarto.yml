@@ -1,0 +1,32 @@
+# Public course website. Only STUDENT worksheets may be listed here.
+# After editing this file or any worksheet master, run from the project root:
+#   python3 -I tools/derive_student.py worksheets/<day>-solution.qmd
+#   python3 -I tools/build_site.py
+#   quarto render site
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Applied Statistics with R"
+  page-navigation: true
+  sidebar:
+    style: docked
+    search: true
+    contents:
+      - text: "How to use this site"
+        href: index.qmd
+      - section: "Section 1"
+        contents:
+          - text: "Day 1: Where Do Data Come From?"
+            href: worksheets/section1-day1.qmd
+      - section: "Section 2"
+        contents:
+          - text: "Day 1: Getting Started with R"
+            href: worksheets/section2-day1.qmd
+
+format:
+  html:
+    theme: cosmo
+  live-html:
+    theme: cosmo

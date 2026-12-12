@@ -1,0 +1,6 @@
+/.quarto/
+/_site/
+*_files/
+worksheets/*.html
+
+**/*.quarto_ipynb
